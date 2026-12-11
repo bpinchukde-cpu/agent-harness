@@ -1,0 +1,20 @@
+# Scheduled agent run that continues a written plan.
+# The run checks the owner gate first and stops if the gate is closed.
+
+version = 1
+id = "project-plan-heartbeat"
+kind = "heartbeat"
+name = "Continue the approved plan"
+status = "ACTIVE"                       # set to PAUSED when the owner stops the work
+rrule = "FREQ=HOURLY;INTERVAL=1;BYMINUTE=0,30;BYSECOND=0"   # every 30 minutes
+notification_policy = "failed_runs_only"
+
+prompt = """
+1. Read AGENTS.md and the current handoff document.
+2. Check the owner gate in the handoff. If the gate is closed, write one status
+   line and stop. A start of this schedule is not a grant by itself.
+3. Take the next open step of the approved plan only. No steps outside it.
+4. Work in the task worktree. Open or update a draft PR. Never merge.
+5. Run the checks the policy rows require and keep the evidence.
+6. Update the handoff: done, evidence, open, next step.
+"""
