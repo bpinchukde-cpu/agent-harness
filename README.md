@@ -1,5 +1,9 @@
 # agent-harness
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Codex](https://img.shields.io/badge/Codex-412991)](README.md)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?logo=claude&logoColor=white)](README.md)
+
 How I run several coding agents on one research codebase: shared rules,
 roles, handovers without context loss, scheduled runs with owner gates,
 isolated execution and measured token costs.
