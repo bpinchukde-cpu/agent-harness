@@ -30,7 +30,7 @@ flowchart LR
 
 | Part | What it does |
 |---|---|
-| `AGENTS.md` | One entry point for Codex, Claude Code and Cursor. It holds scope, permissions and invariants, and routes each task type to the policy files it must read. |
+| `AGENTS.md` | One entry point for Codex, Claude Code and Grok Build. It holds scope, permissions and invariants, and routes each task type to the policy files it must read. |
 | Working agents | Codex and Claude Code sessions, each in its own git worktree, so parallel work never shares a checkout. |
 | Subagents | Spawned for independent parts of a task; results return to the parent session. |
 | Review agent | Codex approval review (guardian): checks a proposed action before it runs. |
