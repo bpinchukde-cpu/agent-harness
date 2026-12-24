@@ -1,4 +1,4 @@
-# <Project>: shared instructions for Codex, Claude Code and Cursor
+# <Project>: shared instructions for Codex, Claude Code and Grok Build
 
 This file is the single entry point for every agent tool. Read it once per
 session. Detailed policies live in `docs/agent-rules/policies/`. The routing
