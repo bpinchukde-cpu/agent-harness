@@ -62,9 +62,12 @@ not. Tests now cover both cases.
    bytes (−92.4 % of text; this is a text size, not a token measurement).
 2. A code graph over MCP, refreshed by hooks after edits. Agents ask it for
    symbols, spans and callers and open files only at the exact span.
-3. A spend analysis (18 September to 2 October): output was about 5 % of
-   weighted spend. A light terse output mode was kept; a hard one was dropped,
-   because follow-up questions re-read the whole context.
+3. A spend analysis of the Claude Code sessions (18 September to 2 October):
+   output was about 10 % of weighted spend. A light terse output mode was kept; a
+   hard one was dropped, because follow-up questions re-read the whole context.
+   Weights: input 1, cache write 1.25, cache read 0.1, output 5. This page first
+   said 5 %. Claude Code logs one reply in several lines, and the analysis took
+   the first one. In subagent logs that line holds an unfinished output count.
 
 ## Caveats
 

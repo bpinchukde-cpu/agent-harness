@@ -71,9 +71,9 @@ What changed in between (13 to 17 September 2026):
    (−92.4 % of text). Agents now read only the policy files their task needs.
 2. **Code graph first.** Agents query the graph for symbols and call edges and
    open source files only at the exact span they need.
-3. **Spend analysis before style rules.** An analysis of 18 September to
-   2 October showed output was only about 5 % of weighted spend, so the effort
-   went into input. A light terse output mode was kept; a hard one was dropped
+3. **Spend analysis before style rules.** An analysis of the Claude Code sessions
+   of 18 September to 2 October showed output was only about 10 % of weighted
+   spend, so the effort went into input. A light terse output mode was kept; a hard one was dropped
    because follow-up questions re-read the whole context.
 
 Caveats: models changed between the periods, the tasks differ, and the figure
