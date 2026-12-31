@@ -58,10 +58,12 @@ Main Codex sessions, per model call, measured from the local session logs with
 
 | Period | Model calls | Cache hit rate | Context per call | Uncached input per call |
 |---|---:|---:|---:|---:|
-| July–August 2026 | 5,369 | 94.2 % | 148,074 | 8,584 |
-| November–December 2026 | 9,778 | 98.6 % | 223,704 | 3,069 |
+| July–August 2026 | 4,609 | 93.6 % | 132,592 | 8,547 |
+| November–December 2026 (to 29.12) | 10,973 | 98.2 % | 228,586 | 4,068 |
 
-Uncached input per call fell by 64 %, while the context per call grew by half.
+Uncached input per call fell by 52 %, while the context per call grew by 72 %.
+This page said 64 % until 31 December 2026. The script had two mistakes, see the
+[correction](docs/token-measurement.md#correction-31-december-2026).
 What changed in between (13 to 17 September 2026):
 
 1. **Rule routing instead of loading every rule.** The project rule set that one
@@ -75,7 +77,8 @@ What changed in between (13 to 17 September 2026):
    because follow-up questions re-read the whole context.
 
 Caveats: models changed between the periods, the tasks differ, and the figure
-is per model call, not per task. Details and the full monthly table:
+is per model call, not per task. The numbers do not show that these changes
+caused the fall. Details and the full monthly table:
 [docs/token-measurement.md](docs/token-measurement.md).
 
 ## Security and permissions
@@ -111,8 +114,9 @@ Handoff-Dokumenten. Ein Code-Graph über MCP dient als gemeinsames Gedächtnis.
 Geplante Läufe alle 30 Minuten setzen einen Plan fort und halten an Freigaben
 des Owners an. Agents öffnen nur Draft-PRs. Research-Läufe laufen in Docker.
 Ergebnis beim Token-Verbrauch: Der ungecachte Input je Modellaufruf sank von
-8.584 (Juli–August 2026) auf 3.069 Tokens (November–Dezember 2026), also um 64 %.
-Die Cache-Trefferquote stieg von 94,2 % auf 98,6 %.
+8.547 (Juli–August 2026) auf 4.068 Tokens (November bis 29. Dezember 2026), also um
+52 %. Die Cache-Trefferquote stieg von 93,6 % auf 98,2 %. Bis zum 31.12.2026 stand
+hier 64 %, das Skript hatte zwei Fehler.
 
 ## License
 

@@ -10,6 +10,10 @@ Session kinds:
   sub    - subagents spawned by another session
   review - automatic approval reviews (guardian)
 
+A subagent's log starts with its own session_meta and repeats the one of its
+parent after it, so the first one decides the kind. A session can run for weeks,
+so every call counts in the month (UTC) in which it was made.
+
 Only token_count, session_meta and turn_context records are parsed, so the
 script stays fast on large log folders. Compressed logs need the zstd binary.
 
@@ -54,15 +58,17 @@ def session_kind(meta: dict) -> str:
     return "main"
 
 
-def summarize(path: str) -> dict:
+def summarize(path: str) -> tuple[str, dict[str, collections.Counter]]:
+    """Return the kind of one session and its sums per month of the call."""
     meta: dict = {}
-    calls = 0
-    inp = cached = out = 0
+    months: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    parts = path.split(os.sep)
+    started = f"{parts[-4]}-{parts[-3]}"
     last_total = None
     for rec in read_records(path):
         payload = rec.get("payload", {})
         if rec.get("type") == "session_meta":
-            meta = payload
+            meta = meta or payload
             continue
         if payload.get("type") != "token_count" or not payload.get("info"):
             continue
@@ -72,14 +78,12 @@ def summarize(path: str) -> dict:
             continue
         last_total = total
         usage = info.get("last_token_usage", {})
-        calls += 1
-        inp += usage.get("input_tokens", 0)
-        cached += usage.get("cached_input_tokens", 0)
-        out += usage.get("output_tokens", 0)
-    parts = path.split(os.sep)
-    month = f"{parts[-4]}-{parts[-3]}"
-    return {"month": month, "kind": session_kind(meta), "calls": calls,
-            "input": inp, "cached": cached, "output": out}
+        c = months[(rec.get("timestamp") or started)[:7]]
+        c["calls"] += 1
+        c["input"] += usage.get("input_tokens", 0)
+        c["cached"] += usage.get("cached_input_tokens", 0)
+        c["output"] += usage.get("output_tokens", 0)
+    return session_kind(meta), months
 
 
 def row(label: str, c: collections.Counter) -> str:
@@ -101,17 +105,14 @@ def main() -> None:
     files = sorted(glob.glob(os.path.join(args.root, "*", "*", "*", "rollout-*.jsonl*")))
     totals: dict[tuple[str, str], collections.Counter] = collections.defaultdict(collections.Counter)
     with cf.ThreadPoolExecutor(args.jobs) as pool:
-        for s in pool.map(summarize, files):
-            c = totals[(s["month"], s["kind"])]
-            c["sessions"] += 1
-            for k in ("calls", "input", "cached", "output"):
-                c[k] += s[k]
+        for kind, months in pool.map(summarize, files):
+            for month, c in months.items():
+                totals[(month, kind)].update(c, sessions=1)
 
     header = f"{'month / kind':<22}{'sessions':>9}{'calls':>9}{'cache %':>9}{'ctx/call':>12}{'uncached':>12}{'out':>9}"
     print(header)
     for key in sorted(totals):
-        if totals[key]["calls"]:
-            print(row(f"{key[0]} {key[1]}", totals[key]))
+        print(row(f"{key[0]} {key[1]}", totals[key]))
 
     if args.compare:
         print("\nmain sessions, per model call")
