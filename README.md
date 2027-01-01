@@ -52,7 +52,7 @@ flowchart LR
 - 2 heartbeat automations since October, with owner gates. One of them has been
   paused since the end of October.
 
-Until 31 December 2026 this page said 1,879 and 753 pull requests. Those were
+Until 1 January 2027 this page said 1,879 and 753 pull requests. Those were
 merge commits in git, not pull requests on GitHub. It also said that agents
 open drafts and that research runs execute in Docker. From August to October
 only 73 of the 1,450 pull requests started as a draft, and the Docker runner is
