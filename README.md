@@ -26,9 +26,9 @@ flowchart LR
     C1 <-->|handoff documents| C2
     C1 --- K[(Code graph<br/>MCP + hooks)]
     C2 --- K
-    C1 --> PR[Draft PRs]
+    C1 --> PR[Pull requests]
     C2 --> PR
-    PR -->|owner review| M[main]
+    PR -->|integrator session,<br/>on the owner's word| M[main]
     C1 --> D[Docker<br/>isolated research runs]
 ```
 
@@ -41,15 +41,22 @@ flowchart LR
 | Heartbeat automations | Scheduled runs every 30 minutes that continue a written plan. An owner gate pauses them until the owner says to start. |
 | Handoff documents | Written state when work moves between Codex and Claude Code: what is done, the evidence, what is open and what is not allowed. |
 | Code graph | A prebuilt graph of symbols, file:line spans and call edges, served over MCP and kept fresh by hooks. Agents ask it instead of reading whole files. |
-| Draft PRs | Agents open small PRs; merges happen only on the owner's decision. |
-| Docker | Research runs in a pinned image with offline tests. |
+| Pull requests | Agents open small PRs. One integrator session at a time merges them on the owner's instruction, often in batches, after a trial merge and the tests. |
+| Docker | A runner for research tasks: pinned image, no network. |
 
 ## Numbers (June to December 2026)
 
-- 1,879 merged PRs in the repository, 753 of them from agent branches
-  (codex/ 276, claude/ 477), August to October.
+- 2,095 merged PRs in the repository. 1,450 of them came from agent branches
+  between August and October (codex/ 678, claude/ 772).
 - 108 spawned subagents and 1,649 automatic approval reviews in Codex.
-- 2 heartbeat automations since October, with owner gates and draft-only PRs.
+- 2 heartbeat automations since October, with owner gates. One of them has been
+  paused since the end of October.
+
+Until 31 December 2026 this page said 1,879 and 753 pull requests. Those were
+merge commits in git, not pull requests on GitHub. It also said that agents
+open drafts and that research runs execute in Docker. From August to October
+only 73 of the 1,450 pull requests started as a draft, and the Docker runner is
+an option, not the rule.
 
 ### Token costs: July–August against November–December
 
@@ -84,16 +91,16 @@ caused the fall. Details and the full monthly table:
 ## Security and permissions
 
 - Agents work in sandboxes and separate worktrees.
-- Research runs execute in Docker with a pinned image: no network, read-only
+- Research tasks can run in Docker with a pinned image: no network, read-only
   root filesystem and inputs, all capabilities dropped, no new privileges,
   PID and `/tmp` limits, no Docker socket or home folder mounted
   ([docker/eval](docker/eval)).
 - Live actions need explicit owner authorization: credentials, exchange
   accounts, signed requests, orders and emergency controls. Research documents
   never authorize a live action.
-- Tests stay offline. Keys never enter Git: gitleaks runs as a pre-commit hook
-  and in CI.
-- Agents open draft PRs; merges happen only on the owner's decision.
+- Tests stay offline. gitleaks is set up as a commit hook and in CI, so that
+  keys do not enter Git.
+- Agents open PRs. They are merged only on the owner's instruction.
 - Scheduled runs stop at owner gates and notify on failed runs.
 
 ## Contents
@@ -112,7 +119,9 @@ Eine gemeinsame AGENTS.md legt Regeln und Zuständigkeiten fest. Agents arbeiten
 parallel in eigenen Worktrees, starten Subagents und übergeben Arbeit mit
 Handoff-Dokumenten. Ein Code-Graph über MCP dient als gemeinsames Gedächtnis.
 Geplante Läufe alle 30 Minuten setzen einen Plan fort und halten an Freigaben
-des Owners an. Agents öffnen nur Draft-PRs. Research-Läufe laufen in Docker.
+des Owners an. Agents öffnen Pull Requests, eine Integrator-Session testet und
+merged sie auf Anweisung des Owners. Für Research-Aufgaben gibt es einen
+Docker-Runner ohne Netz.
 Ergebnis beim Token-Verbrauch: Der ungecachte Input je Modellaufruf sank von
 8.547 (Juli–August 2026) auf 4.068 Tokens (November bis 29. Dezember 2026), also um
 52 %. Die Cache-Trefferquote stieg von 93,6 % auf 98,2 %. Bis zum 31.12.2026 stand
